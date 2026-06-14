@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ដំណោះស្រាយលំហាត់រូបវិទ្យាទី១១ - មេរៀនទី១ ចលនាខួប</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for rendering math formulas -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Battambang', 'sans-serif'],
+                        moul: ['Moul', 'cursive'],
+                    },
+                    colors: {
+                        primary: '#059669', /* Emerald-600 */
+                        secondary: '#10b981', /* Emerald-500 */
+                        accent: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Battambang', sans-serif; background-color: #f3f4f6; }
+        .moul-font { font-family: 'Moul', cursive; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Fade animation */
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Full screen overlay for login */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f3f4f6;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        /* Hide main app initially */
+        #app-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="px-4">
+        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl max-w-md w-full text-center border border-gray-100 relative">
+            <div class="bg-emerald-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 text-primary shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <h2 class="moul-font text-2xl text-gray-800 mb-2">សូមបញ្ចូលពាក្យសម្ងាត់</h2>
+            <p class="text-gray-500 text-sm mb-8">ដើម្បីចូលមើលដំណោះស្រាយលំហាត់រូបវិទ្យា</p>
+            
+            <form id="login-form" onsubmit="checkPassword(event)">
+                <div class="relative">
+                    <input type="password" id="password-input" class="w-full bg-gray-50 border border-gray-200 text-gray-800 text-center text-lg rounded-xl focus:ring-primary focus:border-primary block p-4 shadow-sm font-sans" placeholder="••••••••••••" required>
+                    <!-- Toggle Password Visibility Button -->
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-primary focus:outline-none">
+                        <svg id="eye-icon-closed" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                        </svg>
+                        <svg id="eye-icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </button>
+                </div>
+                <p id="error-msg" class="text-red-500 text-sm mt-3 hidden fade-in">ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ។ សូមព្យាយាមម្ដងទៀត!</p>
+                <button type="submit" class="w-full text-white bg-primary hover:bg-emerald-700 focus:ring-4 focus:outline-none focus:ring-emerald-300 font-bold rounded-xl text-lg px-5 py-4 text-center shadow-lg mt-6 transition-transform transform hover:-translate-y-1">
+                    ចូលមើល
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="flex-col min-h-screen">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-primary to-secondary text-white shadow-lg sticky top-0 z-50">
+            <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white p-3 rounded-full shadow-md text-primary">
+                        <!-- Activity / Motion Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="moul-font text-2xl tracking-wide drop-shadow-md">រូបវិទ្យាថ្នាក់ទី១១</h1>
+                        <p class="text-emerald-100 text-sm mt-1">មេរៀនទី១: ចលនាខួប</p>
+                    </div>
+                </div>
+                <div class="mt-4 sm:mt-0 flex flex-col sm:flex-row items-center gap-3">
+                    <div class="text-sm font-semibold bg-white/20 px-4 py-2 rounded-full backdrop-blur-sm shadow-sm border border-white/30 text-center">
+                        រៀបរៀងដោយលោកគ្រូ វណ្ណថា សុខចិត្រ
+                    </div>
+                    
+                    <!-- Fullscreen Button (Hidden on mobile, visible on pc/tablet) -->
+                    <button onclick="toggleFullScreen()" class="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/30 px-4 py-2 rounded-full backdrop-blur-sm shadow-sm border border-white/30 transition-all text-sm font-bold focus:outline-none" title="បង្ហាញ/បិទ ពេញអេក្រង់">
+                        <svg id="fs-icon-enter" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                        </svg>
+                        <svg id="fs-icon-exit" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        <span id="fs-text">ពេញអេក្រង់</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full flex flex-col md:flex-row gap-8 items-start">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="w-full md:w-64 flex-shrink-0 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 sticky top-28 z-40">
+                <h2 class="text-gray-400 text-xs font-bold uppercase tracking-wider mb-4 pl-4">មាតិកា</h2>
+                <div class="flex flex-row md:flex-col gap-2 overflow-x-auto pb-2 md:pb-0">
+                    <button onclick="switchTab('theory')" id="btn-theory" class="tab-btn w-full text-left px-6 py-4 font-moul text-sm md:text-base whitespace-nowrap rounded-xl border-l-4 border-primary text-primary bg-emerald-50 font-bold transition-all focus:outline-none">
+                        ផ្នែកទី១៖ សំណួរទ្រឹស្ដី
+                    </button>
+                    <button onclick="switchTab('exercises')" id="btn-exercises" class="tab-btn w-full text-left px-6 py-4 font-moul text-sm md:text-base whitespace-nowrap rounded-xl border-l-4 border-transparent text-gray-500 hover:text-primary hover:bg-gray-50 transition-all focus:outline-none">
+                        ផ្នែកទី២៖ លំហាត់
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Single Question Display Area -->
+            <div id="question-display" class="flex-grow w-full flex flex-col justify-center min-w-0">
+                <!-- Content will be injected here via JavaScript -->
+            </div>
+
+        </main>
+
+        <footer class="bg-gray-800 text-gray-400 text-center py-6 mt-auto">
+            <p>ប្រភពឯកសារ៖ លោកគ្រូ វណ្ណថា សុខចិត្រ (ថ្នាក់រៀនអនឡាញ Google Meet)</p>
+            <p class="text-sm mt-2">&copy; 2026 Physics Learning App.</p>
+        </footer>
+    </div> <!-- End App Container -->
+
+    <!-- JavaScript Data and Logic -->
+    <script>
+        // ---------------------------------------------------------
+        // Data for Chapter 1: Periodic Motion (ចលនាខួប)
+        // ---------------------------------------------------------
+
+        // Theory Questions (Same as the first PDF but titled differently)
+        const theoryData = [
+            {
+                q: "1. តើលំយោលអាកម៉ូនិកជាអ្វី? តើលំយោលនេះអាស្រ័យនឹងអ្វីខ្លះ? តើលំយោលនេះមានក្រាបរាងជាអ្វី? មានសមីការដូចម្តេច?",
+                a: [
+                    "🔹 <strong>លំយោលអាកម៉ូនិក</strong> គឺជាចលនាខួបដែលទីតាំងរបស់វាធៀបនឹងទីតាំងលំនឹងកំណត់ដោយអនុគមន៍ស៊ីនុស ឬកូស៊ីនុសនៃពេល។",
+                    "🔹 លំយោលនេះអាស្រ័យនឹង <strong>កម្លាំងទាញត្រឡប់</strong> សមាមាត្រនឹងបម្លាស់ទី។",
+                    "🔹 ក្រាបរបស់វាមានរាងជា <strong>ស៊ីនុយសូអ៊ីត</strong> (ខ្សែសក្បាច់រលក)។",
+                    "🔹 សមីការនៃចលនាគឺ៖ $x(t) = A \\sin(\\omega t + \\phi)$ ឬ $x(t) = A \\cos(\\omega t + \\phi)$។"
+                ]
+            },
+            {
+                q: "2. តើអំពីទុតគឺជាអ្វី? តាងដោយអក្សរអ្វី? មានខ្នាតគិតជាអ្វី?",
+                a: [
+                    "🔹 <strong>អំពីទុត (Amplitude)</strong> គឺជាបម្រែបម្រួលអតិបរមានៃលំយោលធៀបនឹងទីតាំងលំនឹង (បម្លាស់ទីធំបំផុត)។",
+                    "🔹 តាងដោយអក្សរ <strong>A</strong> ឬ <strong>$X_m$</strong>។",
+                    "🔹 មានខ្នាតគិតជា <strong>ម៉ែត្រ ($m$)</strong> ឬ សង់ទីម៉ែត្រ ($cm$) ក្នុងប្រព័ន្ធខ្នាតអន្តរជាតិ។"
+                ]
+            },
+            {
+                q: "3. តើខួបជាអ្វី? តាងដោយអក្សរអ្វី? មានខ្នាតគិតជាអ្វី? មានរូបមន្តដូចម្តេច?",
+                a: [
+                    "🔹 <strong>ខួប (Period)</strong> ជារយៈពេលដែលអង្គធាតុធ្វើបានមួយលំយោលពេញ ឬមួយជុំពេញ។",
+                    "🔹 តាងដោយអក្សរ <strong>T</strong>។",
+                    "🔹 មានខ្នាតគិតជា <strong>វិនាទី ($s$)</strong>។",
+                    "🔹 រូបមន្ត៖ $T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}$"
+                ]
+            },
+            {
+                q: "4. តើប្រេកង់ជាអ្វី? តាងដោយអក្សរអ្វី? មានខ្នាតគិតជាអ្វី? មានរូបមន្តដូចម្តេច?",
+                a: [
+                    "🔹 <strong>ប្រេកង់ (Frequency)</strong> គឺជាចំនួនលំយោលដែលអង្គធាតុធ្វើបានក្នុងរយៈពេលមួយវិនាទី។",
+                    "🔹 តាងដោយអក្សរ <strong>f</strong> (ឬ $\\nu$)។",
+                    "🔹 មានខ្នាតគិតជា <strong>អ៊ែត ($Hz$)</strong>។",
+                    "🔹 រូបមន្ត៖ $f = \\frac{1}{T} = \\frac{\\omega}{2\\pi}$"
+                ]
+            },
+            {
+                q: "5. តើពុលសាស្យុងឬល្បឿនមុំជាអ្វី? តាងដោយអក្សរអ្វី? មានខ្នាតគិតជាអ្វី? មានរូបមន្តដូចម្តេច?",
+                a: [
+                    "🔹 <strong>ពុលសាស្យុង</strong> (ឬល្បឿនមុំ) គឺជាល្បឿននៃការប្រែប្រួលមុំផាសក្នុងមួយឯកតាពេល។",
+                    "🔹 តាងដោយអក្សរក្រិច <strong>$\\omega$ (អូមេហ្កា)</strong>។",
+                    "🔹 មានខ្នាតគិតជា <strong>រ៉ាដ្យង់ក្នុងមួយវិនាទី ($rad/s$)</strong>។",
+                    "🔹 រូបមន្ត៖ $\\omega = 2\\pi f = \\frac{2\\pi}{T}$"
+                ]
+            }
+        ];
+
+        // Exercises Data (Questions 1 to 14)
+        const exercisesData = [
+            {
+                q: "1. លំយោលអាកម៉ូនិកមួយមានខួប $T=0.2s$ ។ ចូរគណនាប្រេកង់និងពុលសាស្យុងរបស់វា។",
+                a: [
+                    "<strong>គណនាប្រេកង់ ($f$) និងពុលសាស្យុង ($\\omega$)</strong><br>តាមបម្រាប់៖ $T = 0.2 \\, s$",
+                    "ប្រេកង់៖<br>$f = \\frac{1}{T} = \\frac{1}{0.2} = 5 \\, Hz$",
+                    "ពុលសាស្យុង៖<br>$\\omega = 2\\pi f = 2\\pi (5) = 10\\pi \\approx 31.4 \\, rad/s$"
+                ]
+            },
+            {
+                q: "2. លំយោលអាកម៉ូនិកមួយមានពុលសាស្យុង $\\omega=4.50 \\, rad/s$ ។ ចូរគណនាប្រេកង់និងខួបរបស់វា។",
+                a: [
+                    "<strong>គណនាប្រេកង់ ($f$) និងខួប ($T$)</strong><br>តាមបម្រាប់៖ $\\omega = 4.50 \\, rad/s$",
+                    "ប្រេកង់៖<br>$\\omega = 2\\pi f \\Rightarrow f = \\frac{\\omega}{2\\pi} = \\frac{4.50}{2 \\times 3.14} \\approx 0.716 \\, Hz$",
+                    "ខួប៖<br>$T = \\frac{1}{f} = \\frac{2\\pi}{\\omega} = \\frac{2 \\times 3.14}{4.50} \\approx 1.39 \\, s$"
+                ]
+            },
+            {
+                q: "3. លំយោលអាកម៉ូនិកមួយមានប្រេកង់ $f=50Hz$ ។ ចូរគណនាខួបនិងពុលសាស្យុងរបស់វា។",
+                a: [
+                    "<strong>គណនាខួប ($T$) និងពុលសាស្យុង ($\\omega$)</strong><br>តាមបម្រាប់៖ $f = 50 \\, Hz$",
+                    "ខួប៖<br>$T = \\frac{1}{f} = \\frac{1}{50} = 0.02 \\, s$",
+                    "ពុលសាស្យុង៖<br>$\\omega = 2\\pi f = 2\\pi (50) = 100\\pi \\, rad/s$"
+                ]
+            },
+            {
+                q: "4. អង្គធាតុរំញោចមានអំពីទុត $A=60.0cm$ និងពុលសាស្យុង $\\omega=12rad/s$ ។ គណនា ក.ប្រេកង់ ខ.ខួប គ.សមីការចលនា។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>បម្រាប់៖ $A = 60.0 \\, cm$, $\\omega = 12 \\, rad/s$",
+                    "<strong>ក. គណនាប្រេកង់៖</strong><br> $f = \\frac{\\omega}{2\\pi} = \\frac{12}{2\\pi} = \\frac{6}{\\pi} \\approx 1.91 \\, Hz$",
+                    "<strong>ខ. គណនាខួប៖</strong><br> $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{12} = \\frac{\\pi}{6} \\approx 0.52 \\, s$",
+                    "<strong>គ. សមីការចលនា៖</strong><br> ទម្រង់ទូទៅ $x(t) = A \\sin(\\omega t + \\phi)$",
+                    "ឧបមាថាផាសដើម $\\phi = 0$<br>$\\Rightarrow x(t) = 60 \\sin(12t) \\quad (cm)$"
+                ]
+            },
+            {
+                q: "5. អង្គធាតុមួយរំញោចដោយចលនាអាកម៉ូនិកងាយ មានអំពីទុត $A=50.0cm$ និងពុលសាស្យុង $\\omega=10rad/s$ ។ ក. គណនាប្រេកង់ ។ ខ. គណនាខួប ។ គ. សរសេរសមីការនៃចលនា ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>បម្រាប់៖ $A = 50.0 \\, cm$, $\\omega = 10 \\, rad/s$",
+                    "<strong>ក. គណនាប្រេកង់៖</strong><br> $f = \\frac{\\omega}{2\\pi} = \\frac{10}{2\\pi} = \\frac{5}{\\pi} \\approx 1.59 \\, Hz$",
+                    "<strong>ខ. គណនាខួប៖</strong><br> $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{10} = \\frac{\\pi}{5} \\approx 0.63 \\, s$",
+                    "<strong>គ. សរសេរសមីការនៃចលនា៖</strong><br> ទម្រង់ទូទៅ $x(t) = A \\sin(\\omega t + \\phi)$",
+                    "ឧបមាថាផាសដើម $\\phi = 0$<br>$\\Rightarrow x(t) = 50 \\sin(10t) \\quad (cm)$"
+                ]
+            },
+            {
+                q: "6. អង្គធាតុមួយរំញោចដោយចលនាអាកម៉ូនិកងាយ មានអំពីទុត $A=40.0cm$ និងពុលសាស្យុង $\\omega=8rad/s$ ។ ក. គណនាប្រេកង់ ។ ខ. គណនាខួប ។ គ. សរសេរសមីការនៃចលនា ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>បម្រាប់៖ $A = 40.0 \\, cm$, $\\omega = 8 \\, rad/s$",
+                    "<strong>ក. គណនាប្រេកង់៖</strong><br> $f = \\frac{\\omega}{2\\pi} = \\frac{8}{2\\pi} = \\frac{4}{\\pi} \\approx 1.27 \\, Hz$",
+                    "<strong>ខ. គណនាខួប៖</strong><br> $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{8} = \\frac{\\pi}{4} \\approx 0.785 \\, s$",
+                    "<strong>គ. សរសេរសមីការនៃចលនា៖</strong><br> ទម្រង់ទូទៅ $x(t) = A \\sin(\\omega t + \\phi)$",
+                    "ឧបមាថាផាសដើម $\\phi = 0$<br>$\\Rightarrow x(t) = 40 \\sin(8t) \\quad (cm)$"
+                ]
+            },
+            {
+                q: "7. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=10 \\sin(2\\pi t+\\frac{\\pi}{2})$ (cm) ចូលគណនា៖ ក. អំភ្លឺទុត (A) ខ. ពុលសាស្យុង ($\\omega$) គ. ផាសដើម ($\\phi$) នៃលំយោល។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធាន $x(t)=10 \\sin(2\\pi t+\\frac{\\pi}{2})$ ជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ ៖",
+                    "<strong>ក. អំភ្លឺទុត (A)៖</strong><br>តាមការផ្ទឹម យើងទាញបាន $A = 10 \\, cm$",
+                    "<strong>ខ. ពុលសាស្យុង ($\\omega$)៖</strong><br>$\\omega = 2\\pi \\, rad/s$",
+                    "<strong>គ. ផាសដើម ($\\phi$)៖</strong><br>$\\phi = \\frac{\\pi}{2} \\, rad$"
+                ]
+            },
+            {
+                q: "8. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=15 \\sin(3\\pi t+\\frac{\\pi}{2})$ (cm) ចូលគណនា៖ ក. អំភ្លឺទុត (A) ខ. ពុលសាស្យុង ($\\omega$) គ. ផាសដើម ($\\phi$) នៃលំយោល។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធាន $x(t)=15 \\sin(3\\pi t+\\frac{\\pi}{2})$ ជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ ៖",
+                    "<strong>ក. អំភ្លឺទុត (A)៖</strong><br>តាមការផ្ទឹម យើងទាញបាន $A = 15 \\, cm$",
+                    "<strong>ខ. ពុលសាស្យុង ($\\omega$)៖</strong><br>$\\omega = 3\\pi \\, rad/s$",
+                    "<strong>គ. ផាសដើម ($\\phi$)៖</strong><br>$\\phi = \\frac{\\pi}{2} \\, rad$"
+                ]
+            },
+            {
+                q: "9. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=25 \\sin(\\pi t+\\frac{\\pi}{2}) \\, (cm)$ ចូលគណនា៖<br>ក. អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$) នៃលំយោល。<br>ខ. ខួប (T) និងប្រេកង់ (f) នៃលំយោល។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធាន $x(t)=25 \\sin(\\pi t+\\frac{\\pi}{2})$ ជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ ៖",
+                    "<strong>ក. គណនា អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$)</strong><br>តាមការផ្ទឹម យើងទាញបាន៖<br>$A = 25 \\, cm$ , $\\omega = \\pi \\, rad/s$ , $\\phi = \\frac{\\pi}{2} \\, rad$",
+                    "<strong>ខ. គណនា ខួប (T) និងប្រេកង់ (f)</strong><br>ខួប៖ $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{\\pi} = 2 \\, s$",
+                    "ប្រេកង់៖ $f = \\frac{1}{T} = \\frac{1}{2} = 0.5 \\, Hz$"
+                ]
+            },
+            {
+                q: "10. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=5 \\sin(5\\pi t+\\frac{\\pi}{2}) \\, (cm)$ ចូលគណនា៖<br>ក. អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$)។<br>ខ. ខួប (T) និងប្រេកង់ (f)។<br>គ. ទីតាំងរបស់ភាគល្អិតនៅខណៈពេល $t=0.25s$ ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធានជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ យើងបាន៖",
+                    "<strong>ក. គណនា A, $\\omega$, និង $\\phi$</strong><br>$A = 5 \\, cm$ , $\\omega = 5\\pi \\, rad/s$ , $\\phi = \\frac{\\pi}{2} \\, rad$",
+                    "<strong>ខ. គណនា T និង f</strong><br>ខួប៖ $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{5\\pi} = 0.4 \\, s$<br>ប្រេកង់៖ $f = \\frac{1}{T} = \\frac{1}{0.4} = 2.5 \\, Hz$",
+                    "<strong>គ. គណនាទីតាំងរបស់ភាគល្អិតនៅខណៈពេល $t = 0.25 s$</strong><br>ជំនួស $t = 0.25s$ ចូលក្នុងសមីការដើម៖<br>$x = 5 \\sin(5\\pi(0.25) + \\frac{\\pi}{2}) = 5 \\sin(1.25\\pi + 0.5\\pi)$",
+                    "$x = 5 \\sin(1.75\\pi)$ ឬស្មើនឹង $5 \\sin(\\frac{7\\pi}{4})$",
+                    "ដោយ $\\sin(\\frac{7\\pi}{4}) = -\\frac{\\sqrt{2}}{2} \\approx -0.707$<br>ដូចនេះទីតាំងគឺ $x = 5 \\times (-0.707) = -3.535 \\, cm$"
+                ]
+            },
+            {
+                q: "11. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=6 \\sin(6\\pi t+\\frac{\\pi}{2}) \\, (cm)$ ចូលគណនា៖<br>ក. អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$) ។<br>ខ. ខួប (T) និងប្រេកង់ (f) ។<br>គ. ទីតាំងរបស់ភាគល្អិតនៅខណៈពេល $t=0.30s$ ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធានជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ យើងបាន៖",
+                    "<strong>ក. គណនា A, $\\omega$, និង $\\phi$</strong><br>$A = 6 \\, cm$ , $\\omega = 6\\pi \\, rad/s$ , $\\phi = \\frac{\\pi}{2} \\, rad$",
+                    "<strong>ខ. គណនា T និង f</strong><br>ខួប៖ $T = \\frac{2\\pi}{6\\pi} = \\frac{1}{3} \\approx 0.333 \\, s$<br>ប្រេកង់៖ $f = \\frac{1}{T} = 3 \\, Hz$",
+                    "<strong>គ. គណនាទីតាំងនៅពេល $t = 0.30 s$</strong><br>ជំនួស $t = 0.30s$ ចូលក្នុងសមីការដើម៖<br>$x = 6 \\sin(6\\pi(0.30) + \\frac{\\pi}{2}) = 6 \\sin(1.8\\pi + 0.5\\pi)$",
+                    "មុំ $2.3\\pi = 2\\pi + 0.3\\pi$ ដូចនេះ $\\sin(2.3\\pi) = \\sin(0.3\\pi) \\approx 0.809$",
+                    "ដូចនេះទីតាំងគឺ $x = 6 \\times 0.809 \\approx 4.85 \\, cm$"
+                ]
+            },
+            {
+                q: "12. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=7 \\sin(7\\pi t+\\frac{\\pi}{2}) \\, (cm)$ ចូលគណនា៖<br>ក. អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$) ។<br>ខ. ខួប (T) និងប្រេកង់ (f) ។<br>គ. ទីតាំងរបស់ភាគល្អិតនៅខណៈពេល $t=0.35s$ ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធានជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ យើងបាន៖",
+                    "<strong>ក. គណនា A, $\\omega$, និង $\\phi$</strong><br>$A = 7 \\, cm$ , $\\omega = 7\\pi \\, rad/s$ , $\\phi = \\frac{\\pi}{2} \\, rad$",
+                    "<strong>ខ. គណនា T និង f</strong><br>ខួប៖ $T = \\frac{2\\pi}{7\\pi} = \\frac{2}{7} \\approx 0.286 \\, s$<br>ប្រេកង់៖ $f = \\frac{1}{T} = 3.5 \\, Hz$",
+                    "<strong>គ. គណនាទីតាំងនៅពេល $t = 0.35 s$</strong><br>ជំនួស $t = 0.35s$ ចូលក្នុងសមីការដើម៖<br>$x = 7 \\sin(7\\pi(0.35) + \\frac{\\pi}{2}) = 7 \\sin(2.45\\pi + 0.5\\pi) = 7 \\sin(2.95\\pi)$",
+                    "ដោយ $\\sin(2.95\\pi) = \\sin(3\\pi - 0.05\\pi) = \\sin(0.05\\pi) \\approx 0.156$",
+                    "ដូចនេះទីតាំងគឺ $x = 7 \\times 0.156 \\approx 1.09 \\, cm$"
+                ]
+            },
+            {
+                q: "13. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=8 \\sin(8\\pi t+\\frac{\\pi}{2}) \\, (cm)$ ចូលគណនា៖<br>ក. អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$) ។<br>ខ. ខួប (T) និងប្រេកង់ (f) ។<br>គ. ទីតាំងរបស់ភាគល្អិតនៅខណៈពេល $t=0.45s$ ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធានជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ យើងបាន៖",
+                    "<strong>ក. គណនា A, $\\omega$, និង $\\phi$</strong><br>$A = 8 \\, cm$ , $\\omega = 8\\pi \\, rad/s$ , $\\phi = \\frac{\\pi}{2} \\, rad$",
+                    "<strong>ខ. គណនា T និង f</strong><br>ខួប៖ $T = \\frac{2\\pi}{8\\pi} = 0.25 \\, s$<br>ប្រេកង់៖ $f = \\frac{1}{T} = 4 \\, Hz$",
+                    "<strong>គ. គណនាទីតាំងនៅពេល $t = 0.45 s$</strong><br>ជំនួស $t = 0.45s$ ចូលក្នុងសមីការដើម៖<br>$x = 8 \\sin(8\\pi(0.45) + \\frac{\\pi}{2}) = 8 \\sin(3.6\\pi + 0.5\\pi) = 8 \\sin(4.1\\pi)$",
+                    "ដោយ $\\sin(4.1\\pi) = \\sin(4\\pi + 0.1\\pi) = \\sin(0.1\\pi) \\approx 0.309$",
+                    "ដូចនេះទីតាំងគឺ $x = 8 \\times 0.309 \\approx 2.47 \\, cm$"
+                ]
+            },
+            {
+                q: "14. គេមានសមីការចលនានៃលំយោលអាកម៉ូនិកមួយតាងដោយ៖ $x(t)=9 \\sin(9\\pi t+\\frac{\\pi}{2}) \\, (cm)$ ចូលគណនា៖<br>ក. អំភ្លឺទុត (A) ពុលសាស្យុង ($\\omega$) និងផាសដើម ($\\phi$) ។<br>ខ. ខួប (T) និងប្រេកង់ (f) ។<br>គ. ទីតាំងរបស់ភាគល្អិតនៅខណៈពេល $t=0.50s$ ។",
+                a: [
+                    "<strong>ដំណោះស្រាយ៖</strong><br>ផ្ទឹមសមីការប្រធានជាមួយសមីការទូទៅ $x(t)=A \\sin(\\omega t+\\phi)$ យើងបាន៖",
+                    "<strong>ក. គណនា A, $\\omega$, និង $\\phi$</strong><br>$A = 9 \\, cm$ , $\\omega = 9\\pi \\, rad/s$ , $\\phi = \\frac{\\pi}{2} \\, rad$",
+                    "<strong>ខ. គណនា T និង f</strong><br>ខួប៖ $T = \\frac{2\\pi}{9\\pi} = \\frac{2}{9} \\approx 0.222 \\, s$<br>ប្រេកង់៖ $f = \\frac{1}{T} = 4.5 \\, Hz$",
+                    "<strong>គ. គណនាទីតាំងនៅពេល $t = 0.50 s$</strong><br>ជំនួស $t = 0.50s$ ចូលក្នុងសមីការដើម៖<br>$x = 9 \\sin(9\\pi(0.50) + \\frac{\\pi}{2}) = 9 \\sin(4.5\\pi + 0.5\\pi) = 9 \\sin(5\\pi)$",
+                    "ដោយ $\\sin(5\\pi) = 0$<br>ដូចនេះទីតាំងគឺ $x = 0 \\, cm$ (ភាគល្អិតនៅត្រង់ទីតាំងលំនឹង)"
+                ]
+            }
+        ];
+
+        // State variables
+        let currentTab = 'theory';
+        let currentStep = 0;
+        let indices = {
+            theory: 0,
+            exercises: 0
+        };
+
+        // Render the current question based on state
+        function renderCurrentQuestion() {
+            const container = document.getElementById('question-display');
+            const dataList = currentTab === 'theory' ? theoryData : exercisesData;
+            const currentIndex = indices[currentTab];
+            const item = dataList[currentIndex];
+            
+            const isFirst = currentIndex === 0;
+            const isLast = currentIndex === dataList.length - 1;
+            
+            currentStep = 0;
+
+            let stepsHTML = item.a.map((step, idx) => `
+                <div id="step-${idx}" class="hidden opacity-0 translate-y-4 transition-all duration-500 ease-out w-full text-left px-6 py-4 border-l-4 border-secondary mb-3 bg-emerald-50/40 rounded-r-xl shadow-sm">
+                    ${step}
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="fade-in bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden mb-6 w-full">
+                    
+                    <div class="bg-emerald-50 text-center py-2 text-sm font-bold text-primary border-b border-emerald-100">
+                        សំណួរទី ${currentIndex + 1} នៃ ${dataList.length}
+                    </div>
+
+                    <div class="px-6 py-8 md:px-10 border-b border-gray-100 min-h-[120px] flex items-center">
+                        <h3 class="font-bold text-gray-900 text-xl md:text-2xl leading-relaxed w-full">
+                            ${item.q}
+                        </h3>
+                    </div>
+
+                    <div class="px-6 py-8 md:px-10 text-gray-800 text-lg sm:text-xl leading-loose min-h-[250px] flex flex-col items-center justify-start relative w-full">
+                        
+                        <div id="answer-content" class="w-full flex flex-col items-start pb-4">
+                            ${stepsHTML}
+                        </div>
+
+                        <button id="btn-reveal" onclick="revealNextStep()" class="mt-4 bg-accent hover:bg-yellow-500 text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform transform hover:scale-105">
+                            <span class="flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 13l-7 7-7-7m14-8l-7 7-7-7" />
+                                </svg>
+                                <span id="btn-reveal-text">បង្ហាញចម្លើយ (ជំហានទី១)</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center w-full px-2">
+                    <button onclick="prevQuestion()" ${isFirst ? 'disabled' : ''} class="flex items-center gap-2 px-5 py-3 md:px-6 md:py-3 rounded-xl font-bold transition-all ${isFirst ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-gray-200 text-gray-700 hover:bg-gray-300 hover:text-primary active:scale-95'}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                        </svg>
+                        សំណួរមុន
+                    </button>
+
+                    <button onclick="nextQuestion()" ${isLast ? 'disabled' : ''} class="flex items-center gap-2 px-5 py-3 md:px-6 md:py-3 rounded-xl font-bold transition-all ${isLast ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-primary text-white hover:bg-emerald-800 shadow-md active:scale-95'}">
+                        សំណួរបន្ទាប់
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            `;
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function revealNextStep() {
+            const dataList = currentTab === 'theory' ? theoryData : exercisesData;
+            const item = dataList[indices[currentTab]];
+            
+            if (currentStep < item.a.length) {
+                const stepEl = document.getElementById(`step-${currentStep}`);
+                
+                stepEl.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    stepEl.classList.remove('opacity-0', 'translate-y-4');
+                    stepEl.classList.add('opacity-100', 'translate-y-0');
+                }, 50);
+
+                currentStep++;
+
+                const btn = document.getElementById('btn-reveal');
+                const btnText = document.getElementById('btn-reveal-text');
+                
+                if (currentStep >= item.a.length) {
+                    btn.classList.add('hidden');
+                } else {
+                    btnText.innerText = `បង្ហាញបន្ត (ជំហានទី${currentStep + 1})`;
+                }
+            }
+        }
+
+        function prevQuestion() {
+            if (indices[currentTab] > 0) {
+                indices[currentTab]--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            const dataList = currentTab === 'theory' ? theoryData : exercisesData;
+            if (indices[currentTab] < dataList.length - 1) {
+                indices[currentTab]++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('border-primary', 'text-primary', 'bg-emerald-50', 'font-bold');
+                el.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-gray-500');
+            activeBtn.classList.add('border-primary', 'text-primary', 'bg-emerald-50', 'font-bold');
+
+            renderCurrentQuestion();
+        }
+
+        window.onload = () => {
+            renderCurrentQuestion();
+        };
+
+        // --- Authentication Logic ---
+        function togglePasswordVisibility() {
+            const inputField = document.getElementById('password-input');
+            const iconClosed = document.getElementById('eye-icon-closed');
+            const iconOpen = document.getElementById('eye-icon-open');
+
+            if (inputField.type === "password") {
+                inputField.type = "text";
+                iconClosed.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+            } else {
+                inputField.type = "password";
+                iconOpen.classList.add('hidden');
+                iconClosed.classList.remove('hidden');
+            }
+        }
+
+        function checkPassword(event) {
+            event.preventDefault(); 
+            const inputField = document.getElementById('password-input');
+            const errorMsg = document.getElementById('error-msg');
+            const password = inputField.value;
+
+            if (password === "ខ្ញុំចូលចិត្តរូបវិទ្យា") {
+                errorMsg.classList.add('hidden');
+                
+                const loginScreen = document.getElementById('login-screen');
+                const appContainer = document.getElementById('app-container');
+                
+                loginScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    loginScreen.style.display = 'none';
+                    appContainer.style.display = 'flex';
+                    void appContainer.offsetWidth; 
+                    appContainer.style.opacity = '1';
+                }, 500);
+
+            } else {
+                errorMsg.classList.remove('hidden');
+                inputField.value = ''; 
+                inputField.focus(); 
+                
+                const formContainer = document.querySelector('#login-screen > div');
+                formContainer.animate([
+                    { transform: 'translateX(0)' },
+                    { transform: 'translateX(-10px)' },
+                    { transform: 'translateX(10px)' },
+                    { transform: 'translateX(-10px)' },
+                    { transform: 'translateX(10px)' },
+                    { transform: 'translateX(0)' }
+                ], { duration: 400, iterations: 1 });
+            }
+        }
+
+        // --- Full Screen Logic ---
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log(`Error attempting to enable fullscreen: ${err.message}`);
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', (event) => {
+            const iconEnter = document.getElementById('fs-icon-enter');
+            const iconExit = document.getElementById('fs-icon-exit');
+            const fsText = document.getElementById('fs-text');
+            
+            if (document.fullscreenElement) {
+                if (iconEnter) iconEnter.classList.add('hidden');
+                if (iconExit) iconExit.classList.remove('hidden');
+                if (fsText) fsText.innerText = 'បិទពេញអេក្រង់';
+            } else {
+                if (iconEnter) iconEnter.classList.remove('hidden');
+                if (iconExit) iconExit.classList.add('hidden');
+                if (fsText) fsText.innerText = 'ពេញអេក្រង់';
+            }
+        });
+
+    </script>
+</body>
+</html>
